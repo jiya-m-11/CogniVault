@@ -1,0 +1,49 @@
+services:
+  backend-python:
+    build:
+      context: ./backend-python
+    env_file:
+      - ./backend-python/.env
+    environment:
+      ENV: production
+      NODE_API_URL: http://backend-node:5000
+      FRONTEND_URL: ${FRONTEND_URL:-http://localhost:5173}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://localhost:5173}
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
+  backend-node:
+    build:
+      context: ./backend-node
+    env_file:
+      - ./backend-node/.env
+    environment:
+      NODE_ENV: production
+      PYTHON_API_URL: http://backend-python:8000
+      FRONTEND_URL: ${FRONTEND_URL:-http://localhost:5173}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://localhost:5173}
+    volumes:
+      - uploads_data:/app/uploads
+    ports:
+      - "5000:5000"
+    depends_on:
+      - backend-python
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_NODE_URL: ${VITE_NODE_URL:-http://localhost:5000}
+        VITE_PYTHON_URL: ${VITE_PYTHON_URL:-http://localhost:8000}
+        VITE_RAZORPAY_KEY_ID: ${VITE_RAZORPAY_KEY_ID}
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend-node
+      - backend-python
+    restart: unless-stopped
+
+volumes:
+  uploads_data:
