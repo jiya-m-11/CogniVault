@@ -246,16 +246,16 @@ const DashboardLayout = () => {
   };
 
   return (
-    <div className="h-screen w-full overflow-hidden bg-[#f8fafc] flex font-sans">
+    <div className="min-h-screen md:h-screen w-full overflow-x-hidden md:overflow-hidden bg-[#f8fafc] flex font-sans">
       {/* Sidebar — owns its own open/close toggle state */}
       <Sidebar currentTier={currentTier} />
 
       {/* Main Screen Area */}
-      <div className="flex-1 flex flex-col h-screen overflow-y-auto">
+      <div className="flex-1 flex flex-col min-h-screen md:h-screen md:overflow-y-auto w-full min-w-0">
 
         {/* Subscription Expiry Alert Banner */}
         {expiryInfo && (expiryInfo.isExpiringSoon || expiryInfo.isExpired) && (
-          <div className={`px-10 py-3 flex items-center justify-between text-xs font-bold border-b shadow-sm z-50 ${expiryInfo.isExpired ? 'bg-rose-600 text-white border-rose-700' : 'bg-amber-400 text-slate-950 border-amber-500'}`}>
+          <div className={`px-4 pl-16 md:px-10 py-3 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs font-bold border-b shadow-sm z-30 ${expiryInfo.isExpired ? 'bg-rose-600 text-white border-rose-700' : 'bg-amber-400 text-slate-950 border-amber-500'}`}>
             <div className="flex items-center gap-2">
               <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
               <span>
@@ -274,15 +274,15 @@ const DashboardLayout = () => {
         )}
 
         {/* Top Header */}
-        <header className="pt-5 pb-8 flex items-center justify-between px-10 relative z-40">
+        <header className="pt-4 pb-5 md:pt-5 md:pb-8 flex items-center justify-between px-4 pl-16 md:px-10 gap-3 relative z-30">
 
-          <div className="flex items-center gap-2 flex-1">
-            <span className="text-[14px] font-bold text-gray-800 tracking-tight">{user?.workspace?.name || 'Workspace'}</span>
-            <svg className="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" /></svg>
-            <span className="text-[14px] font-medium text-gray-500">Command Center</span>
+          <div className="flex items-center gap-1.5 sm:gap-2 flex-1 min-w-0">
+            <span className="text-[13px] sm:text-[14px] font-bold text-gray-800 tracking-tight truncate">{user?.workspace?.name || 'Workspace'}</span>
+            <svg className="w-4 h-4 text-gray-400 shrink-0 hidden sm:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" /></svg>
+            <span className="text-[14px] font-medium text-gray-500 hidden sm:inline whitespace-nowrap">Command Center</span>
           </div>
 
-          <div className="flex items-center gap-8">
+          <div className="flex items-center gap-3 sm:gap-8 shrink-0">
             
             <div className="relative w-80 lg:w-96 group hidden md:block mr-2">
               <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
@@ -312,7 +312,7 @@ const DashboardLayout = () => {
                 </button>
 
                 {showNotifications && (
-                  <div className="absolute right-0 mt-3 w-80 bg-white rounded-xl shadow-xl border border-gray-100 py-2 z-50 transform origin-top-right transition-all max-h-96 overflow-y-auto">
+                  <div className="absolute right-0 mt-3 w-[calc(100vw-2rem)] sm:w-80 bg-white rounded-xl shadow-xl border border-gray-100 py-2 z-50 transform origin-top-right transition-all max-h-96 overflow-y-auto">
                     <div className="px-4 py-2 border-b border-gray-50 flex justify-between items-center">
                       <h3 className="text-sm font-bold text-gray-800">Activity Log</h3>
                       <button onClick={fetchNotifications} className="text-xs text-indigo-600 hover:underline">Refresh</button>
@@ -417,7 +417,17 @@ const DashboardLayout = () => {
         </header>
 
         {/* Content Body */}
-        <main className="flex-1 w-full mx-auto px-10 pt-2 pb-4 max-w-[1600px]">
+        <main className="flex-1 w-full mx-auto px-4 sm:px-6 md:px-10 pt-2 pb-8 max-w-[1600px]">
+          {/* Mobile Search Bar */}
+          <div className="md:hidden mb-5">
+            <input
+              type="text"
+              placeholder="Search Command Center..."
+              className="block w-full px-4 py-2.5 border border-gray-200 rounded-xl bg-white placeholder-gray-400 text-[13px] shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+            />
+          </div>
 
           {/* Breadcrumbs */}
 

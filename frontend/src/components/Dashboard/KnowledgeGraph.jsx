@@ -60,10 +60,10 @@ const KnowledgeGraph = () => {  const [query, setQuery] = useState('');
   };
 
   return (
-    <div className="h-screen w-full overflow-hidden bg-slate-50 flex font-sans select-none text-gray-900">
+    <div className="min-h-screen md:h-screen w-full overflow-x-hidden md:overflow-hidden bg-slate-50 flex font-sans select-none text-gray-900">
       <Sidebar currentTier={3} />
-      <div className="flex-1 flex flex-col h-screen overflow-y-auto">
-        <header className="h-[80px] bg-white border-b border-gray-100 flex items-center px-10 shrink-0 gap-6 z-20">
+      <div className="flex-1 flex flex-col min-h-screen md:h-screen md:overflow-y-auto w-full min-w-0">
+        <header className="min-h-[72px] md:h-[80px] bg-white border-b border-gray-100 flex flex-wrap items-center px-4 pl-16 md:px-10 py-3 md:py-0 shrink-0 gap-3 md:gap-6 z-20">
           <Link to="/dashboard" className="flex items-center gap-2 text-[13px] font-bold text-gray-500 hover:text-indigo-600 transition-colors bg-gray-50 hover:bg-indigo-50 px-4 py-2 rounded-xl border border-gray-200 hover:border-indigo-200 shadow-sm shrink-0">
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
             Dashboard
@@ -76,7 +76,7 @@ const KnowledgeGraph = () => {  const [query, setQuery] = useState('');
             <h1 className="text-xl font-bold text-gray-800 tracking-tight whitespace-nowrap">Knowledge Graph</h1>
           </div>
 
-          <div className="flex-1 flex justify-end gap-4 items-center">
+          <div className="flex-1 flex flex-wrap justify-start md:justify-end gap-3 md:gap-4 items-center w-full md:w-auto">
             <div className="flex bg-gray-100 p-1 rounded-xl">
               <button 
                 onClick={() => setViewMode('graph')}
@@ -91,11 +91,11 @@ const KnowledgeGraph = () => {  const [query, setQuery] = useState('');
                 Table View
               </button>
             </div>
-            <form onSubmit={handleSearch} className="relative">
+            <form onSubmit={handleSearch} className="relative w-full sm:w-auto">
               <input
                 type="text"
                 placeholder="Search entity (e.g. OpenAI)..."
-                className="w-64 pl-4 pr-16 py-2 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full sm:w-64 pl-4 pr-16 py-2 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
                 value={query}
                 onChange={e => setQuery(e.target.value)}
               />
@@ -104,7 +104,7 @@ const KnowledgeGraph = () => {  const [query, setQuery] = useState('');
           </div>
         </header>
         {/* Graph & Panel Container */}
-        <div className="flex-1 flex w-full h-full bg-slate-50 relative overflow-hidden">
+        <div className="flex-1 flex flex-col md:flex-row w-full min-h-[460px] md:h-full bg-slate-50 relative overflow-hidden">
           
 
           {/* Graph Canvas */}
@@ -171,7 +171,7 @@ const KnowledgeGraph = () => {  const [query, setQuery] = useState('');
             )}
 
             {graphData.nodes.length > 0 && viewMode === 'table' && (
-              <div className="absolute inset-0 bg-white overflow-auto p-8 custom-scrollbar">
+              <div className="absolute inset-0 bg-white overflow-auto p-4 sm:p-8 custom-scrollbar">
                 <div className="max-w-6xl mx-auto">
                   <div className="mb-6">
                     <h2 className="text-2xl font-extrabold text-gray-900">Extracted Entities</h2>
@@ -246,7 +246,7 @@ const KnowledgeGraph = () => {  const [query, setQuery] = useState('');
 
           {/* Floating Details Panel for Graph View Only */}
           {selectedNode && selectedNode.desc && viewMode === 'graph' && (
-            <div className="absolute top-[20px] left-8 w-[350px] bg-white/95 backdrop-blur-sm border border-gray-200 shadow-2xl rounded-2xl z-30 pointer-events-auto">
+            <div className="absolute top-[20px] left-4 sm:left-8 w-[calc(100%-2rem)] sm:w-[350px] bg-white/95 backdrop-blur-sm border border-gray-200 shadow-2xl rounded-2xl z-30 pointer-events-auto">
               <div className="p-6 border-b border-gray-100 max-h-[400px] overflow-y-auto custom-scrollbar">
                 <div className="flex items-center gap-3 mb-6">
                    <div className="w-12 h-12 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-center shrink-0">

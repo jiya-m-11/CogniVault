@@ -14,13 +14,13 @@ const HelpCenter = () => {  const [activeTab, setActiveTab] = useState('getting-
   ];
 
   return (
-    <div className="h-screen w-full overflow-hidden bg-[#f8fafc] flex font-sans select-none">
+    <div className="min-h-screen md:h-screen w-full overflow-x-hidden md:overflow-hidden bg-[#f8fafc] flex font-sans select-none">
       {/* Sidebar */}
       <Sidebar currentTier={1} />
-      <div className="flex-1 flex flex-col h-screen overflow-y-auto">
+      <div className="flex-1 flex flex-col min-h-screen md:h-screen md:overflow-y-auto w-full min-w-0">
         
         {/* Header */}
-        <header className="h-[80px] bg-white border-b border-gray-100 flex items-center px-10 shrink-0 gap-6 z-20">
+        <header className="min-h-[72px] md:h-[80px] bg-white border-b border-gray-100 flex flex-wrap items-center px-4 pl-16 md:px-10 py-3 md:py-0 shrink-0 gap-3 md:gap-6 z-20">
           <Link to="/dashboard" className="flex items-center gap-2 text-[13px] font-bold text-gray-500 hover:text-indigo-600 transition-colors bg-gray-50 hover:bg-indigo-50 px-4 py-2 rounded-xl border border-gray-200 hover:border-indigo-200 shadow-sm shrink-0">
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
             Dashboard
@@ -29,9 +29,9 @@ const HelpCenter = () => {  const [activeTab, setActiveTab] = useState('getting-
           <h1 className="text-xl font-bold text-gray-800 tracking-tight">Help Center & Documentation</h1>
         </header>
 
-        <div className="flex-1 flex overflow-hidden">
+        <div className="flex-1 flex flex-col md:flex-row md:overflow-hidden">
           {/* Navigation Pane */}
-          <div className="w-80 bg-white border-r border-gray-200 flex flex-col shrink-0 h-full">
+          <div className="w-full md:w-80 max-h-60 md:max-h-none bg-white border-b md:border-b-0 md:border-r border-gray-200 flex flex-col shrink-0 md:h-full">
             <div className="p-6 border-b border-gray-100">
                <h2 className="text-xs font-bold text-gray-400 uppercase tracking-widest">Documentation Topics</h2>
             </div>
@@ -54,7 +54,7 @@ const HelpCenter = () => {  const [activeTab, setActiveTab] = useState('getting-
           </div>
 
           {/* Content Pane */}
-          <div className="flex-1 overflow-y-auto p-12 bg-white">
+          <div className="flex-1 overflow-y-auto p-5 sm:p-8 md:p-12 bg-white">
             <div className="max-w-4xl mx-auto">
               
               {activeTab === 'getting-started' && (

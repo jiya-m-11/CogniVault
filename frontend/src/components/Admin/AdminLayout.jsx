@@ -1,7 +1,8 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { NavLink, Outlet, Link } from 'react-router-dom';
 
 const AdminLayout = () => {
+  const [mobileOpen, setMobileOpen] = useState(false);
   const navItems = [
     { name: 'Command Center', path: '/admin', icon: 'M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z' },
     { name: 'Advertiser CRM', path: '/admin/advertisers', icon: 'M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z' },
@@ -19,8 +20,64 @@ const AdminLayout = () => {
       <div className="absolute bottom-[-10%] right-[-10%] w-[30%] h-[50%] bg-violet-900/10 rounded-full blur-[140px] pointer-events-none mix-blend-normal" />
       <div className="absolute top-[30%] right-[10%] w-[20%] h-[20%] bg-slate-800/20 rounded-full blur-[120px] pointer-events-none mix-blend-normal" />
 
+      {/* Mobile Drawer Trigger */}
+      <button
+        type="button"
+        onClick={() => setMobileOpen(true)}
+        aria-label="Open admin menu"
+        className="md:hidden fixed top-4 left-4 z-40 w-10 h-10 rounded-xl bg-[#0B0F19] border border-white/10 shadow-lg flex items-center justify-center text-gray-200"
+      >
+        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
+      </button>
+
+      {/* Mobile Admin Drawer */}
+      {mobileOpen && (
+        <div className="md:hidden fixed inset-0 z-50 flex">
+          <div className="fixed inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setMobileOpen(false)} />
+          <div className="relative z-10 w-[280px] h-full bg-[#0B0F19] border-r border-white/10 flex flex-col p-4 overflow-y-auto">
+            <div className="flex items-center justify-between px-3 py-4 border-b border-white/10 mb-4">
+              <Link to="/" onClick={() => setMobileOpen(false)} className="flex items-center gap-3">
+                <img src="/logo.jpg" alt="CogniVault Logo" className="w-9 h-9 object-contain rounded-xl" />
+                <div>
+                  <h1 className="text-base font-extrabold text-white leading-tight">CogniVault</h1>
+                  <p className="text-[10px] font-bold text-indigo-400 uppercase tracking-[0.2em]">Control</p>
+                </div>
+              </Link>
+              <button onClick={() => setMobileOpen(false)} className="text-gray-400 hover:text-white p-1.5">✕</button>
+            </div>
+            <nav className="flex-1 space-y-1.5">
+              {navItems.map((item) => (
+                <NavLink
+                  key={item.name}
+                  to={item.path}
+                  end={item.path === '/admin'}
+                  onClick={() => setMobileOpen(false)}
+                  className={({ isActive }) => `flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold ${isActive ? 'bg-indigo-500/20 text-white border border-indigo-500/30' : 'text-gray-400 hover:text-white hover:bg-white/5'}`}
+                >
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d={item.icon} /></svg>
+                  <span>{item.name}</span>
+                </NavLink>
+              ))}
+            </nav>
+            <div className="pt-4 mt-4 border-t border-white/10 flex gap-2">
+              <Link to="/dashboard" onClick={() => setMobileOpen(false)} className="flex-1 text-center py-2.5 rounded-xl bg-white/5 text-xs font-bold text-gray-200">Client View</Link>
+              <button
+                onClick={() => {
+                  sessionStorage.removeItem('cognivault_token');
+                  sessionStorage.removeItem('cognivault_user');
+                  window.location.href = '/';
+                }}
+                className="flex-1 py-2.5 rounded-xl bg-red-500/15 text-xs font-bold text-red-300"
+              >
+                Log Out
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Floating Sidebar Container */}
-      <div className="p-6 pr-3 flex flex-col shrink-0 h-screen z-20">
+      <div className="hidden md:flex p-6 pr-3 flex-col shrink-0 h-screen z-20">
         <aside className="w-[280px] h-full bg-[#0B0F19]/80 backdrop-blur-2xl border border-white/5 rounded-3xl flex flex-col shadow-2xl overflow-hidden relative">
           
           {/* Subtle inner highlight */}
@@ -114,11 +171,11 @@ const AdminLayout = () => {
       </div>
 
       {/* Main Content Area */}
-      <div className="flex-1 flex flex-col relative overflow-hidden z-10 pt-6 pr-6 pb-6 pl-3">
+      <div className="flex-1 flex flex-col relative overflow-hidden z-10 p-3 pt-16 md:pt-6 md:pr-6 md:pb-6 md:pl-3">
         
 
         {/* Floating Page Content Container */}
-        <main className="flex-1 overflow-y-auto bg-[#0B0F19]/40 backdrop-blur-md border border-white/5 rounded-3xl p-10 relative z-20 shadow-2xl scrollbar-hide">
+        <main className="flex-1 overflow-y-auto bg-[#0B0F19]/40 backdrop-blur-md border border-white/5 rounded-2xl md:rounded-3xl p-4 sm:p-6 md:p-10 relative z-20 shadow-2xl scrollbar-hide">
           <Outlet />
         </main>
 

@@ -76,7 +76,7 @@ const Pricing = () => {
             </span>
             Predictable Scaling
           </div>
-          <h1 className="text-5xl md:text-6xl lg:text-7xl font-black tracking-normal leading-[1.1] text-white mb-8">
+          <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black tracking-normal leading-[1.15] text-white mb-6 sm:mb-8">
             Pricing that scales. <br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-cyan-400">Intelligence that evolves.</span>
           </h1>
@@ -93,7 +93,7 @@ const Pricing = () => {
               <button
                 key={tab}
                 onClick={() => setActiveTab(tab)}
-                className={`relative px-8 py-3 text-sm font-bold rounded-xl transition-all duration-300 z-10 ${
+                className={`relative px-4 sm:px-8 py-2.5 sm:py-3 text-xs sm:text-sm font-bold rounded-xl transition-all duration-300 z-10 ${
                   activeTab === tab ? 'text-white' : 'text-gray-400 hover:text-gray-200'
                 }`}
               >

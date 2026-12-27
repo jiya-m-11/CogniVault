@@ -7,7 +7,7 @@ import axios from 'axios';
 
 const AdBanner = ({ ad, position, onClose }) => {
   return (
-    <div className={`fixed bottom-10 ${position === 'left' ? 'left-10 slide-in-from-left-8' : 'right-10 slide-in-from-right-8'} z-50 animate-in duration-1000 w-[320px] h-auto max-h-[80vh] bg-white border border-white/20 rounded-2xl shadow-2xl flex flex-col overflow-hidden`}>
+    <div className={`fixed bottom-4 sm:bottom-10 ${position === 'left' ? 'left-4 right-4 sm:left-10 sm:right-auto' : 'right-4 left-4 sm:right-10 sm:left-auto'} z-50 animate-in duration-1000 w-auto sm:w-[320px] h-auto max-h-[80vh] bg-white border border-white/20 rounded-2xl shadow-2xl flex flex-col overflow-hidden`}>
       <div className="flex justify-between items-center px-3 py-1.5 bg-[#0B0F19] border-b border-white/10 z-10 shrink-0">
         <span className="text-[10px] uppercase tracking-widest text-gray-400 font-bold truncate pr-2">Sponsored: {ad.company}</span>
         <button onClick={onClose} className="text-gray-500 hover:text-white transition-colors shrink-0">✕</button>
@@ -151,22 +151,22 @@ const WhyCognivault = () => {
           </span>
           Enterprise Intelligence Redefined
         </div>
-        <h1 className="text-5xl md:text-6xl lg:text-7xl font-black tracking-normal leading-[1.1] text-white mb-8">
+        <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black tracking-normal leading-[1.15] text-white mb-6 sm:mb-8">
           Don't just store documents.<br/>
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-cyan-400">Interrogate them.</span>
         </h1>
-        <p className="text-xl text-gray-400 max-w-3xl mx-auto leading-relaxed">
+        <p className="text-base sm:text-xl text-gray-400 max-w-3xl mx-auto leading-relaxed">
           Legacy document management systems are digital filing cabinets. CogniVault is an autonomous legal and financial analyst working for you 24/7.
         </p>
       </div>
 
       {/* ── STATS BAR ── */}
       <div className="relative z-10 max-w-7xl mx-auto px-6 py-12 border-y border-white/10 bg-white/[0.02] backdrop-blur-md">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 divide-x divide-white/10">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 md:divide-x divide-white/10">
           {stats.map((stat, idx) => (
-            <div key={idx} className="text-center px-4">
-              <div className="text-4xl font-black text-white mb-2">{stat.value}</div>
-              <div className="text-sm font-bold text-gray-500 uppercase tracking-widest">{stat.label}</div>
+            <div key={idx} className="text-center px-2 sm:px-4">
+              <div className="text-2xl sm:text-4xl font-black text-white mb-1 sm:mb-2">{stat.value}</div>
+              <div className="text-xs sm:text-sm font-bold text-gray-500 uppercase tracking-widest">{stat.label}</div>
             </div>
           ))}
         </div>

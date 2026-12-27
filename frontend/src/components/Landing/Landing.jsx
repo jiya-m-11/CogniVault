@@ -70,11 +70,11 @@ const Landing = () => {
       <Navbar />
 
       {/* ── HERO SECTION ── */}
-      <div className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden flex flex-col items-center min-h-[90vh]">
-        <div className="max-w-7xl mx-auto px-6 relative z-10 w-full">
+      <div className="relative pt-24 pb-14 lg:pt-48 lg:pb-32 overflow-hidden flex flex-col items-center min-h-[85vh] md:min-h-[90vh]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10 w-full">
           
-          <div className="max-w-4xl mx-auto flex flex-col items-center text-center pt-10 lg:pt-0">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-xs font-bold uppercase tracking-widest mb-8 shadow-[0_0_15px_rgba(99,102,241,0.15)]">
+          <div className="max-w-4xl mx-auto flex flex-col items-center text-center pt-6 lg:pt-0">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-xs font-bold uppercase tracking-widest mb-6 sm:mb-8 shadow-[0_0_15px_rgba(99,102,241,0.15)]">
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-indigo-500"></span>
@@ -82,18 +82,18 @@ const Landing = () => {
               Trusted by Enterprise
             </div>
 
-            <h1 className="text-5xl md:text-6xl lg:text-7xl font-black tracking-normal leading-[1.25] mb-16">
-              <span className="whitespace-nowrap block">Legal &amp; Financial Intelligence,</span>
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-blue-400 to-cyan-400 block mt-3 pb-3">
+            <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black tracking-normal leading-[1.2] md:leading-[1.25] mb-8 md:mb-16">
+              <span className="md:whitespace-nowrap block">Legal &amp; Financial Intelligence,</span>
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-blue-400 to-cyan-400 block mt-2 md:mt-3 pb-2 md:pb-3">
                 Powered by AI.
               </span>
             </h1>
 
-            <p className="text-lg md:text-xl text-gray-400 font-medium max-w-2xl mb-14 leading-relaxed">
+            <p className="text-base sm:text-lg md:text-xl text-gray-400 font-medium max-w-2xl mb-8 md:mb-14 leading-relaxed px-2 sm:px-0">
               Stop losing thousands of hours to manual review. CogniVault instantly extracts risk, forecasts financials, and semantically searches your entire corporate repository.
             </p>
 
-            <div className="flex flex-col sm:flex-row gap-4 justify-center mt-4">
+            <div className="flex flex-col sm:flex-row gap-4 justify-center mt-2 md:mt-4 w-full sm:w-auto px-4 sm:px-0">
               <Link to="/login" state={{ mode: 'trial' }} className="px-8 py-4 bg-white text-black font-extrabold rounded-xl hover:scale-105 transition-transform duration-300 shadow-[0_0_40px_rgba(255,255,255,0.3)] hover:shadow-[0_0_60px_rgba(255,255,255,0.5)] flex justify-center items-center gap-2">
                 Start Free Trial
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
@@ -104,13 +104,13 @@ const Landing = () => {
 
 
           {/* ── TRUSTED BY BANNER ── */}
-          <div className="mt-16">
-            <p className="text-center text-sm font-bold text-gray-500 uppercase tracking-widest mb-10">Trusted by visionary legal teams at</p>
-            <div className="flex flex-wrap justify-center items-center gap-12 md:gap-20 opacity-60 grayscale hover:grayscale-0 hover:opacity-100 transition-all duration-1000">
-              <div className="text-2xl font-black tracking-tighter flex items-center gap-3"><svg className="w-8 h-8 text-indigo-500" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L2 22h20L12 2z"/></svg> ACME CORP</div>
-              <div className="text-2xl font-black tracking-widest flex items-center gap-3"><svg className="w-8 h-8 text-emerald-500" fill="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg> GLOBEX</div>
-              <div className="text-2xl font-serif italic font-bold flex items-center gap-3"><svg className="w-8 h-8 text-rose-500" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L2 12l10 10 10-10L12 2z"/></svg> SOYUZ LLC</div>
-              <div className="text-2xl font-black uppercase flex items-center gap-3"><svg className="w-8 h-8 text-blue-500" fill="currentColor" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="4"/></svg> WAYNE ENT.</div>
+          <div className="mt-12 md:mt-16">
+            <p className="text-center text-xs sm:text-sm font-bold text-gray-500 uppercase tracking-widest mb-6 sm:mb-10">Trusted by visionary legal teams at</p>
+            <div className="flex flex-wrap justify-center items-center gap-6 sm:gap-12 md:gap-20 opacity-60 grayscale hover:grayscale-0 hover:opacity-100 transition-all duration-1000">
+              <div className="text-base sm:text-2xl font-black tracking-tighter flex items-center gap-2 sm:gap-3"><svg className="w-6 h-6 sm:w-8 sm:h-8 text-indigo-500" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L2 22h20L12 2z"/></svg> ACME CORP</div>
+              <div className="text-base sm:text-2xl font-black tracking-widest flex items-center gap-2 sm:gap-3"><svg className="w-6 h-6 sm:w-8 sm:h-8 text-emerald-500" fill="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg> GLOBEX</div>
+              <div className="text-base sm:text-2xl font-serif italic font-bold flex items-center gap-2 sm:gap-3"><svg className="w-6 h-6 sm:w-8 sm:h-8 text-rose-500" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L2 12l10 10 10-10L12 2z"/></svg> SOYUZ LLC</div>
+              <div className="text-base sm:text-2xl font-black uppercase flex items-center gap-2 sm:gap-3"><svg className="w-6 h-6 sm:w-8 sm:h-8 text-blue-500" fill="currentColor" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="4"/></svg> WAYNE ENT.</div>
               <div className="text-2xl font-bold uppercase flex items-center gap-3 hidden md:flex"><svg className="w-8 h-8 text-cyan-500" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg> STARK IND.</div>
             </div>
           </div>
@@ -120,25 +120,25 @@ const Landing = () => {
 
 
       {/* ── ABSTRACT VALUE BENTO ── */}
-      <div className="pt-8 pb-24 relative z-10">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center max-w-3xl mx-auto mb-20">
-            <h2 className="text-4xl md:text-5xl font-black tracking-tight mb-6">The new standard of <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-cyan-400">Intelligence</span></h2>
-            <p className="text-lg text-gray-400 font-medium">CogniVault completely re-engineers how legal data is processed, turning thousands of hours of manual review into split-second automated extraction.</p>
+      <div className="pt-8 pb-20 md:pb-24 relative z-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <div className="text-center max-w-3xl mx-auto mb-12 md:mb-20">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight mb-4 sm:mb-6">The new standard of <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-cyan-400">Intelligence</span></h2>
+            <p className="text-base sm:text-lg text-gray-400 font-medium">CogniVault completely re-engineers how legal data is processed, turning thousands of hours of manual review into split-second automated extraction.</p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[340px]">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-auto md:auto-rows-[340px]">
             
             {/* Box 1: 10x Faster Review (Wide) */}
-            <div className="md:col-span-2 md:row-span-1 bg-[#050914]/80 backdrop-blur-2xl border border-white/5 rounded-[2rem] p-10 relative overflow-hidden group transition-all duration-700 shadow-[0_20px_40px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.1)] hover:shadow-[0_20px_60px_rgba(99,102,241,0.15),inset_0_1px_0_rgba(255,255,255,0.2)] hover:border-indigo-500/30 flex flex-col justify-between">
+            <div className="md:col-span-2 md:row-span-1 bg-[#050914]/80 backdrop-blur-2xl border border-white/5 rounded-[2rem] p-6 sm:p-10 relative overflow-hidden group transition-all duration-700 shadow-[0_20px_40px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.1)] hover:shadow-[0_20px_60px_rgba(99,102,241,0.15),inset_0_1px_0_rgba(255,255,255,0.2)] hover:border-indigo-500/30 flex flex-col justify-between">
               <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-indigo-600/10 rounded-full blur-[100px] opacity-0 group-hover:opacity-100 transition-opacity duration-1000" />
               <div className="relative z-10 transform group-hover:translate-x-2 transition-transform duration-700">
-                <h3 className="text-3xl font-black text-white mb-3 tracking-tight">10x Faster Review</h3>
-                <p className="text-gray-400 font-medium text-lg max-w-sm leading-relaxed">
+                <h3 className="text-2xl sm:text-3xl font-black text-white mb-3 tracking-tight">10x Faster Review</h3>
+                <p className="text-gray-400 font-medium text-base sm:text-lg max-w-sm leading-relaxed">
                   What used to take an entire legal team weeks of manual reading is now extracted, analyzed, and summarized in milliseconds.
                 </p>
               </div>
-              <div className="relative z-10 h-32 w-full mt-4 flex items-end">
+              <div className="relative z-10 h-24 md:h-32 w-full mt-4 flex items-end">
                 {/* Abstract glowing sparkline */}
                 <div className="w-full h-full relative overflow-hidden flex items-end opacity-70 group-hover:opacity-100 transition-opacity">
                   <div className="absolute inset-0 bg-gradient-to-t from-indigo-500/20 to-transparent" />
@@ -157,7 +157,7 @@ const Landing = () => {
             </div>
 
             {/* Box 2: Zero-Trust Security (Square) */}
-            <div className="md:col-span-1 md:row-span-1 bg-[#050914]/80 backdrop-blur-2xl border border-white/5 rounded-[2rem] p-10 relative overflow-hidden group transition-all duration-700 shadow-[0_20px_40px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.1)] hover:shadow-[0_20px_60px_rgba(16,185,129,0.15),inset_0_1px_0_rgba(255,255,255,0.2)] hover:border-emerald-500/30 flex flex-col justify-between items-center text-center">
+            <div className="md:col-span-1 md:row-span-1 bg-[#050914]/80 backdrop-blur-2xl border border-white/5 rounded-[2rem] p-6 sm:p-10 relative overflow-hidden group transition-all duration-700 shadow-[0_20px_40px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.1)] hover:shadow-[0_20px_60px_rgba(16,185,129,0.15),inset_0_1px_0_rgba(255,255,255,0.2)] hover:border-emerald-500/30 flex flex-col justify-between items-center text-center">
               <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] bg-emerald-600/10 rounded-full blur-[80px] opacity-0 group-hover:opacity-100 transition-opacity duration-1000" />
               <div className="relative z-10 w-full flex-1 flex items-center justify-center transform group-hover:scale-110 transition-transform duration-700">
                 {/* Abstract Security Icon */}
@@ -177,7 +177,7 @@ const Landing = () => {
             </div>
 
             {/* Box 3: Zero Human Error (Square) */}
-            <div className="md:col-span-1 md:row-span-1 bg-[#050914]/80 backdrop-blur-2xl border border-white/5 rounded-[2rem] p-10 relative overflow-hidden group transition-all duration-700 shadow-[0_20px_40px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.1)] hover:shadow-[0_20px_60px_rgba(6,182,212,0.15),inset_0_1px_0_rgba(255,255,255,0.2)] hover:border-cyan-500/30 flex flex-col justify-between items-center text-center">
+            <div className="md:col-span-1 md:row-span-1 bg-[#050914]/80 backdrop-blur-2xl border border-white/5 rounded-[2rem] p-6 sm:p-10 relative overflow-hidden group transition-all duration-700 shadow-[0_20px_40px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.1)] hover:shadow-[0_20px_60px_rgba(6,182,212,0.15),inset_0_1px_0_rgba(255,255,255,0.2)] hover:border-cyan-500/30 flex flex-col justify-between items-center text-center">
               <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] bg-cyan-600/10 rounded-full blur-[80px] opacity-0 group-hover:opacity-100 transition-opacity duration-1000" />
               <div className="relative z-10 w-full flex-1 flex items-center justify-center transform group-hover:scale-110 transition-transform duration-700">
                 {/* Abstract AI Icon */}
@@ -198,11 +198,11 @@ const Landing = () => {
             </div>
 
             {/* Box 4: Universal Integration (Wide) */}
-            <div className="md:col-span-2 md:row-span-1 bg-[#050914]/80 backdrop-blur-2xl border border-white/5 rounded-[2rem] p-10 relative overflow-hidden group transition-all duration-700 shadow-[0_20px_40px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.1)] hover:shadow-[0_20px_60px_rgba(217,70,239,0.15),inset_0_1px_0_rgba(255,255,255,0.2)] hover:border-fuchsia-500/30 flex flex-col md:flex-row items-center gap-10 justify-between">
+            <div className="md:col-span-2 md:row-span-1 bg-[#050914]/80 backdrop-blur-2xl border border-white/5 rounded-[2rem] p-6 sm:p-10 relative overflow-hidden group transition-all duration-700 shadow-[0_20px_40px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.1)] hover:shadow-[0_20px_60px_rgba(217,70,239,0.15),inset_0_1px_0_rgba(255,255,255,0.2)] hover:border-fuchsia-500/30 flex flex-col md:flex-row items-center gap-6 md:gap-10 justify-between">
               <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-fuchsia-600/10 rounded-full blur-[100px] opacity-0 group-hover:opacity-100 transition-opacity duration-1000" />
               <div className="relative z-10 flex-1 max-w-sm transform group-hover:translate-x-2 transition-transform duration-700">
-                <h3 className="text-3xl font-black text-white mb-3 tracking-tight">Universal Integration</h3>
-                <p className="text-gray-400 font-medium text-lg leading-relaxed">
+                <h3 className="text-2xl sm:text-3xl font-black text-white mb-3 tracking-tight">Universal Integration</h3>
+                <p className="text-gray-400 font-medium text-base sm:text-lg leading-relaxed">
                   Connects seamlessly to your existing tech stack. Drive, Dropbox, AWS, or local servers—CogniVault ingests it all automatically.
                 </p>
               </div>

@@ -217,10 +217,10 @@ const FinancialForecaster = () => {
   };
 
   return (
-    <div className="h-screen w-full overflow-hidden bg-[#f8fafc] flex font-sans select-none">
+    <div className="min-h-screen md:h-screen w-full overflow-x-hidden md:overflow-hidden bg-[#f8fafc] flex font-sans select-none">
       <Sidebar currentTier={2} />
-        <div className="flex-1 flex flex-col h-screen overflow-y-auto">
-        <header className="h-[80px] bg-white border-b border-gray-100 flex items-center px-10 shrink-0 gap-6 z-20">
+        <div className="flex-1 flex flex-col min-h-screen md:h-screen md:overflow-y-auto w-full min-w-0">
+        <header className="min-h-[72px] md:h-[80px] bg-white border-b border-gray-100 flex flex-wrap items-center px-4 pl-16 md:px-10 py-3 md:py-0 shrink-0 gap-3 md:gap-6 z-20">
           <Link to="/dashboard" className="flex items-center gap-2 text-[13px] font-bold text-gray-500 hover:text-indigo-600 transition-colors bg-gray-50 hover:bg-indigo-50 px-4 py-2 rounded-xl border border-gray-200 hover:border-indigo-200 shadow-sm shrink-0">
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
             Dashboard
@@ -253,11 +253,11 @@ const FinancialForecaster = () => {
         </header>
 
         <div className="flex-1 overflow-y-auto">
-          <div className="flex h-full">
+          <div className="flex flex-col md:flex-row md:h-full">
 
             {/* Left Panel: Document List (Only in Private Mode) */}
             {mode === 'private' && (
-            <div className="w-72 bg-white border-r border-gray-200 flex flex-col flex-shrink-0">
+            <div className="w-full md:w-72 max-h-60 md:max-h-none bg-white border-b md:border-b-0 md:border-r border-gray-200 flex flex-col flex-shrink-0">
             <div className="p-4 border-b border-gray-100">
               <p className="text-xs font-bold text-gray-400 uppercase tracking-wider">Your Vault</p>
               <p className="text-sm text-gray-500 mt-1">Select a document</p>
@@ -336,7 +336,7 @@ const FinancialForecaster = () => {
             )}
 
             {/* Main Content */}
-            <div className="flex-1 p-8 overflow-y-auto space-y-6">
+            <div className="flex-1 p-4 sm:p-8 overflow-y-auto space-y-6">
               {loading ? (
                 <div className="flex flex-col items-center justify-center h-80 text-gray-400">
                   <svg className="w-10 h-10 animate-spin mb-4 text-emerald-500" fill="none" viewBox="0 0 24 24"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" /><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" /></svg>

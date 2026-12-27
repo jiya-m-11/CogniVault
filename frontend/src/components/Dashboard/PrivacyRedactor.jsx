@@ -85,10 +85,10 @@ const PrivacyRedactor = () => {  const [documents, setDocuments] = useState([]);
   };
 
   return (
-    <div className="h-screen w-full overflow-hidden bg-[#f8fafc] flex font-sans select-none">
+    <div className="min-h-screen md:h-screen w-full overflow-x-hidden md:overflow-hidden bg-[#f8fafc] flex font-sans select-none">
       <Sidebar currentTier={2} />
-      <div className="flex-1 flex flex-col h-screen overflow-y-auto">
-        <header className="h-[80px] bg-white border-b border-gray-100 flex items-center px-10 shrink-0 gap-6 z-20">
+      <div className="flex-1 flex flex-col min-h-screen md:h-screen md:overflow-y-auto w-full min-w-0">
+        <header className="min-h-[72px] md:h-[80px] bg-white border-b border-gray-100 flex flex-wrap items-center px-4 pl-16 md:px-10 py-3 md:py-0 shrink-0 gap-3 md:gap-6 z-20">
           <Link to="/dashboard" className="flex items-center gap-2 text-[13px] font-bold text-gray-500 hover:text-indigo-600 transition-colors bg-gray-50 hover:bg-indigo-50 px-4 py-2 rounded-xl border border-gray-200 hover:border-indigo-200 shadow-sm shrink-0">
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
             Dashboard
@@ -102,9 +102,9 @@ const PrivacyRedactor = () => {  const [documents, setDocuments] = useState([]);
           </div>
         </header>
 
-        <div className="flex-1 flex h-full overflow-hidden">
+        <div className="flex-1 flex flex-col md:flex-row md:h-full md:overflow-hidden">
           {/* Document List Panel */}
-          <div className="w-72 bg-white border-r border-gray-200 flex flex-col flex-shrink-0">
+          <div className="w-full md:w-72 max-h-60 md:max-h-none bg-white border-b md:border-b-0 md:border-r border-gray-200 flex flex-col flex-shrink-0">
             <div className="p-4 border-b border-gray-100">
               <p className="text-xs font-bold text-gray-400 uppercase tracking-wider">Your Vault</p>
               <p className="text-sm text-gray-500 mt-1">Select a document to redact</p>
@@ -150,7 +150,7 @@ const PrivacyRedactor = () => {  const [documents, setDocuments] = useState([]);
           </div>
 
 {/* Main Content */}
-          <div className="flex-1 flex flex-col overflow-hidden p-8 gap-6">
+          <div className="flex-1 flex flex-col md:overflow-hidden p-4 sm:p-8 gap-6">
             {error && (
               <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-xl text-sm font-medium">{error}</div>
             )}
@@ -169,7 +169,7 @@ const PrivacyRedactor = () => {  const [documents, setDocuments] = useState([]);
                 <p className="font-bold">Processing...</p>
               </div>
             ) : (
-              <div className="flex-1 flex flex-col gap-4 overflow-hidden">
+              <div className="flex-1 flex flex-col gap-4 md:overflow-hidden">
                 <div className="flex gap-4 shrink-0">
                   <button
                     onClick={handleRedact}
@@ -188,14 +188,14 @@ const PrivacyRedactor = () => {  const [documents, setDocuments] = useState([]);
                   )}
                 </div>
 
-                <div className="flex-1 grid grid-cols-2 gap-4 overflow-hidden min-h-0">
-                  <div className="flex flex-col overflow-hidden">
+                <div className="flex-1 grid grid-cols-1 md:grid-cols-2 gap-4 md:overflow-hidden min-h-0">
+                  <div className="flex flex-col md:overflow-hidden">
                     <p className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Original Document</p>
-                    <div className="flex-1 overflow-y-auto bg-white border border-gray-200 rounded-xl p-4 text-sm text-gray-700 font-mono leading-relaxed whitespace-pre-wrap">{documentContent}</div>
+                    <div className="flex-1 min-h-[220px] overflow-y-auto bg-white border border-gray-200 rounded-xl p-4 text-sm text-gray-700 font-mono leading-relaxed whitespace-pre-wrap">{documentContent}</div>
                   </div>
-                  <div className="flex flex-col overflow-hidden">
+                  <div className="flex flex-col md:overflow-hidden">
                     <p className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Redacted Output {isRedacted && <span className="text-emerald-600">✓ Redacted</span>}</p>
-                    <div className="flex-1 overflow-y-auto bg-gray-50 border border-gray-200 rounded-xl p-4 text-sm text-gray-700 font-mono leading-relaxed whitespace-pre-wrap">
+                    <div className="flex-1 min-h-[220px] overflow-y-auto bg-gray-50 border border-gray-200 rounded-xl p-4 text-sm text-gray-700 font-mono leading-relaxed whitespace-pre-wrap">
                       {isRedacted ? redactedContent : <span className="text-gray-400 italic">Redacted content will appear here after processing.</span>}
                     </div>
                   </div>

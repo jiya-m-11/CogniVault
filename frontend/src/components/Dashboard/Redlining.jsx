@@ -149,10 +149,10 @@ const Redlining = () => {
   };
 
   return (
-    <div className="h-screen w-full overflow-hidden bg-[#f8fafc] flex font-sans select-none">
+    <div className="min-h-screen md:h-screen w-full overflow-x-hidden md:overflow-hidden bg-[#f8fafc] flex font-sans select-none">
       <Sidebar currentTier={1} />
-      <div className="flex-1 flex flex-col h-screen overflow-y-auto">
-        <header className="h-[80px] bg-white border-b border-gray-100 flex items-center px-10 shrink-0 gap-6 z-20">
+      <div className="flex-1 flex flex-col min-h-screen md:h-screen md:overflow-y-auto w-full min-w-0">
+        <header className="min-h-[72px] md:h-[80px] bg-white border-b border-gray-100 flex flex-wrap items-center px-4 pl-16 md:px-10 py-3 md:py-0 shrink-0 gap-3 md:gap-6 z-20">
           <Link to="/dashboard" className="flex items-center gap-2 text-[13px] font-bold text-gray-500 hover:text-indigo-600 transition-colors bg-gray-50 hover:bg-indigo-50 px-4 py-2 rounded-xl border border-gray-200 hover:border-indigo-200 shadow-sm shrink-0">
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
             Dashboard
@@ -167,9 +167,9 @@ const Redlining = () => {
         </header>
 
         {/* Body: Two-panel layout */}
-        <div className="flex flex-1 overflow-hidden">
+        <div className="flex flex-col md:flex-row flex-1 md:overflow-hidden">
           {/* LEFT PANEL: Document List */}
-          <div className="w-72 bg-white border-r border-gray-200 flex flex-col flex-shrink-0">
+          <div className="w-full md:w-72 max-h-60 md:max-h-none bg-white border-b md:border-b-0 md:border-r border-gray-200 flex flex-col flex-shrink-0">
             <div className="p-4 border-b border-gray-100">
               <p className="text-xs font-bold text-gray-400 uppercase tracking-wider">Your Vault</p>
               <p className="text-sm text-gray-500 mt-1">Select a document to scan</p>
@@ -249,13 +249,13 @@ const Redlining = () => {
                       </button>
                     </div>
                   </div>
-                  <div className="flex-1 overflow-y-auto p-8 font-serif text-lg leading-loose text-gray-800" ref={docRef}>
+                  <div className="flex-1 overflow-y-auto p-4 sm:p-8 font-serif text-base sm:text-lg leading-loose text-gray-800" ref={docRef}>
                     {renderDocumentText()}
                   </div>
                 </div>
 
                 {/* Risks Sidebar Column */}
-                <div className="w-80 bg-[#f8fafc] flex flex-col flex-shrink-0">
+                <div className="w-full md:w-80 bg-[#f8fafc] border-t md:border-t-0 md:border-l border-gray-200 flex flex-col flex-shrink-0">
                   <div className="p-4 border-b border-gray-200 bg-white flex justify-between items-center">
                     <h2 className="text-sm font-bold text-gray-900">Detected Risks</h2>
                     <span className="bg-red-100 text-red-700 text-xs font-bold px-2 py-1 rounded-full">

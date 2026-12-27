@@ -68,10 +68,10 @@ const ExecutiveSummary = () => {
   };
 
   return (
-    <div className="h-screen w-full overflow-hidden bg-[#f8fafc] flex font-sans select-none">
+    <div className="min-h-screen md:h-screen w-full overflow-x-hidden md:overflow-hidden bg-[#f8fafc] flex font-sans select-none">
       <Sidebar currentTier={1} />
-      <div className="flex-1 flex flex-col h-screen overflow-y-auto">
-        <header className="h-[80px] bg-white border-b border-gray-100 flex items-center px-10 shrink-0 gap-6 z-20">
+      <div className="flex-1 flex flex-col min-h-screen md:h-screen md:overflow-y-auto w-full min-w-0">
+        <header className="min-h-[72px] md:h-[80px] bg-white border-b border-gray-100 flex flex-wrap items-center px-4 pl-16 md:px-10 py-3 md:py-0 shrink-0 gap-3 md:gap-6 z-20">
           <Link to="/dashboard" className="flex items-center gap-2 text-[13px] font-bold text-gray-500 hover:text-indigo-600 transition-colors bg-gray-50 hover:bg-indigo-50 px-4 py-2 rounded-xl border border-gray-200 hover:border-indigo-200 shadow-sm shrink-0">
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
             Dashboard
@@ -85,9 +85,9 @@ const ExecutiveSummary = () => {
           </div>
         </header>
         {/* Body: Two-panel layout */}
-        <div className="flex flex-1 overflow-hidden">
+        <div className="flex flex-col md:flex-row flex-1 md:overflow-hidden">
           {/* LEFT PANEL: Document List */}
-          <div className="w-72 bg-white border-r border-gray-200 flex flex-col flex-shrink-0">
+          <div className="w-full md:w-72 max-h-60 md:max-h-none bg-white border-b md:border-b-0 md:border-r border-gray-200 flex flex-col flex-shrink-0">
             <div className="p-4 border-b border-gray-100">
               <p className="text-xs font-bold text-gray-400 uppercase tracking-wider">Your Vault</p>
               <p className="text-sm text-gray-500 mt-1">Select a document to summarize</p>
@@ -132,7 +132,7 @@ const ExecutiveSummary = () => {
           </div>
 
           {/* RIGHT PANEL: Main Content */}
-          <div className="flex-1 overflow-y-auto p-8 relative flex flex-col bg-white">
+          <div className="flex-1 overflow-y-auto p-4 sm:p-8 relative flex flex-col bg-white">
             {status === 'idle' && (
               <div className="flex flex-col items-center justify-center flex-1 text-center max-w-md mx-auto">
                 <div className="w-16 h-16 bg-blue-50 text-blue-500 rounded-2xl flex items-center justify-center mb-6 shadow-sm border border-blue-100">
@@ -184,7 +184,7 @@ const ExecutiveSummary = () => {
                   </button>
                 </div>
 
-                <div className="grid grid-cols-2 gap-4 mb-8">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
                   <div className="p-4 bg-gray-50 rounded-xl border border-gray-100 flex items-center gap-4">
                     <div className="w-10 h-10 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
                       <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
