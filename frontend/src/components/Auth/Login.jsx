@@ -254,6 +254,27 @@ const Auth = () => {
     }
   };
 
+  const handleDemoLogin = async () => {
+    setLoading(true);
+    setServerError('');
+    try {
+      const res = await fetch(`${PYTHON_URL}/api/auth/demo-login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.detail || data.message || 'Demo login failed');
+      sessionStorage.setItem('cognivault_token', data.token);
+      sessionStorage.setItem('cognivault_user', JSON.stringify(data.user));
+      sessionStorage.removeItem('cognivault_trial_start');
+      navigate('/dashboard');
+    } catch (err) {
+      setServerError(err.message || 'Could not start demo session.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
   
   const handleSetPassword = async (e) => {
     e.preventDefault();
@@ -472,6 +493,16 @@ const Auth = () => {
                 <span className="text-xs text-gray-500 font-medium">or</span>
                 <div className="flex-1 h-px bg-white/10" />
               </div>
+
+              <button
+                type="button"
+                onClick={handleDemoLogin}
+                disabled={loading}
+                className="w-full py-3 bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-400/30 text-indigo-200 font-bold rounded-xl transition-all text-sm flex items-center justify-center gap-2 mb-4 disabled:opacity-50"
+              >
+                <span>Try Live Demo (No Sign-Up Needed)</span>
+                <span className="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-500/30 text-indigo-200">Advanced Tier</span>
+              </button>
 
               <p className="text-center text-sm text-gray-400">
                 {mode === 'login' ? "Want to try it out? " : mode === 'forgot' ? "Remembered your password? " : 'Already a client? '}

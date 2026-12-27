@@ -12,6 +12,7 @@ const mammoth = require('mammoth');
 const pdfParse = require('pdf-parse');
 const { GoogleGenerativeAI, SchemaType } = require('@google/generative-ai');
 const { requireAuth, hasWorkspaceAccess } = require('../middleware/auth');
+const { restoreSeedFileIfNeeded, ensureDemoDocuments } = require('../utils/seedDocs');
 
 router.use(requireAuth);
 
@@ -130,6 +131,10 @@ router.get('/', async (req, res) => {
     const user = await User.findById(requestedUserId && req.user.isAdmin ? requestedUserId : req.user._id);
     if (!user || !user.workspace) return res.status(404).json({ message: 'Workspace not found' });
 
+    if (user.email === 'demo@cognivault.com') {
+      await ensureDemoDocuments(user.workspace);
+    }
+
     // Fetch documents belonging to the workspace
     const documents = await Document.find({ workspaceId: user.workspace }).sort({ uploadedAt: -1 });
     res.status(200).json(documents);
@@ -152,6 +157,7 @@ router.get('/:id/redline', async (req, res) => {
       return res.status(403).json({ message: 'Forbidden: document belongs to another workspace.' });
     }
 
+    restoreSeedFileIfNeeded(doc.filename);
     const filePath = path.join(__dirname, '..', 'uploads', doc.filename);
     let documentText = '';
 
@@ -230,6 +236,7 @@ router.get('/raw/:filename', async (req, res) => {
     if (!hasWorkspaceAccess(req.user, doc.workspaceId)) {
       return res.status(403).json({ message: 'Forbidden: document belongs to another workspace.' });
     }
+    restoreSeedFileIfNeeded(safeName);
     const filePath = path.join(uploadDir, safeName);
     if (!fs.existsSync(filePath)) {
       return res.status(404).json({ message: 'File not found on disk' });
@@ -337,6 +344,7 @@ router.get('/:id/content', async (req, res) => {
       details: doc.originalName
     });
 
+    restoreSeedFileIfNeeded(doc.filename);
     const filePath = path.join(__dirname, '..', 'uploads', doc.filename);
     if (!fs.existsSync(filePath)) return res.status(404).json({ error: 'File not found on disk' });
 

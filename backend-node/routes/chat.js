@@ -7,6 +7,7 @@ const mammoth = require('mammoth');
 const Document = require('../models/Document');
 const Message = require('../models/Message');
 const { requireAuth, hasWorkspaceAccess } = require('../middleware/auth');
+const { restoreSeedFileIfNeeded } = require('../utils/seedDocs');
 
 const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
 router.use(requireAuth);
@@ -48,6 +49,7 @@ router.post('/', async (req, res) => {
     }
 
     // 2. Read the file from disk
+    restoreSeedFileIfNeeded(doc.filename);
     const filePath = path.join(__dirname, '..', 'uploads', doc.filename);
     if (!fs.existsSync(filePath)) {
       return res.status(404).json({ message: 'Physical file not found on server.' });

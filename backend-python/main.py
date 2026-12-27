@@ -1418,6 +1418,96 @@ async def login(body: LoginBody):
     }
 
 
+@app.post("/api/auth/demo-login")
+async def demo_login():
+    demo_email = "demo@cognivault.com"
+    now_utc = datetime.now(timezone.utc)
+    future_end = now_utc + timedelta(days=365)
+
+    user = await users_col.find_one({"email": demo_email})
+    workspace = None
+    if user and user.get("workspace"):
+        workspace = await workspaces_col.find_one({"_id": user["workspace"]})
+
+    if not workspace:
+        ws_doc = {
+            "name": "CogniVault Demo Workspace",
+            "subscription_tier": "advanced",
+            "billing_cycle": "yearly",
+            "subscriptionEndDate": future_end,
+            "createdAt": now_utc,
+        }
+        ws_res = await workspaces_col.insert_one(ws_doc)
+        workspace = await workspaces_col.find_one({"_id": ws_res.inserted_id})
+    else:
+        await workspaces_col.update_one(
+            {"_id": workspace["_id"]},
+            {"$set": {
+                "subscription_tier": "advanced",
+                "billing_cycle": "yearly",
+                "subscriptionEndDate": future_end,
+            }},
+        )
+        workspace = await workspaces_col.find_one({"_id": workspace["_id"]})
+
+    if not user:
+        hashed = pwd_context.hash(secrets.token_hex(24))
+        user_doc = {
+            "name": "Demo Executive",
+            "email": demo_email,
+            "password": hashed,
+            "isTemporaryPassword": False,
+            "role": "manager",
+            "tier": "advanced",
+            "status": "active",
+            "isAdmin": False,
+            "workspace": workspace["_id"],
+            "documentsUploaded": 4,
+            "createdAt": now_utc,
+        }
+        u_res = await users_col.insert_one(user_doc)
+        user = await users_col.find_one({"_id": u_res.inserted_id})
+        await workspaces_col.update_one(
+            {"_id": workspace["_id"]},
+            {"$set": {"owner": user["_id"], "members": [user["_id"]]}},
+        )
+    else:
+        await users_col.update_one(
+            {"_id": user["_id"]},
+            {"$set": {"status": "active", "tier": "advanced", "workspace": workspace["_id"]}},
+        )
+        user = await users_col.find_one({"_id": user["_id"]})
+
+    workspace_id = str(workspace["_id"])
+    payload = {
+        "id": str(user["_id"]),
+        "name": user["name"],
+        "email": user["email"],
+        "role": user.get("role", "manager"),
+        "isAdmin": False,
+        "workspaceId": workspace_id,
+        "tier": "advanced",
+    }
+    token = make_jwt(payload)
+
+    return {
+        "token": token,
+        "requirePasswordChange": False,
+        "user": {
+            "id": str(user["_id"]),
+            "name": user["name"],
+            "email": user["email"],
+            "role": user.get("role", "manager"),
+            "isAdmin": False,
+            "workspaceId": workspace_id,
+            "tier": "advanced",
+            "documentsUploaded": user.get("documentsUploaded", 4),
+            "createdAt": user["createdAt"].isoformat() if isinstance(user.get("createdAt"), datetime) else str(user.get("createdAt", "")),
+            "workspace": doc_to_dict(workspace),
+        },
+    }
+
+
 @app.post("/api/auth/request-otp")
 async def request_otp(body: OtpRequestBody, background_tasks: BackgroundTasks):
     if not body.email:
